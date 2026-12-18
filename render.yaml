@@ -32,7 +32,7 @@ services:
       - key: SPOTIPY_REDIRECT_URI
         value: http://127.0.0.1:8888/callback
       - key: CORS_ORIGINS
-        value: https://moodfi-web-axlcevv.onrender.com
+        value: https://moodfi-web-axlcevv-dfxp.onrender.com
 
   - type: web
     name: moodfi-web-axlcevv
@@ -50,3 +50,4 @@ services:
           type: web
           name: moodfi-api-axlcevv
           envVarKey: RENDER_EXTERNAL_URL
+
