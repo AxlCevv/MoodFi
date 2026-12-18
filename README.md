@@ -212,4 +212,3 @@ La colección PGVector usa el proyecto Supabase ya configurado; el inicio del ba
 3. Despliega el proyecto en Vercel.
 4. Copia el dominio final de Vercel (`https://tu-app.vercel.app`), actualiza `CORS_ORIGINS` en Render con ese dominio y redespliega/reinicia el backend si es necesario.
 5. En Supabase (**Authentication → URL Configuration**), agrega el dominio de Vercel en **Site URL** y **Redirect URLs**.
-

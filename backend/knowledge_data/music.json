@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "description": "Taxonomía inicial de géneros, estados de ánimo y actividades. Es contexto documental, no un catálogo de canciones.",
+  "documents": [
+    {
+      "id": "reggaeton-energy",
+      "genre": "reguetón",
+      "subgenres": ["reguetón clásico", "reguetón moderno", "perreo"],
+      "moods": ["enérgico", "festivo", "seguro"],
+      "activities": ["entrenar", "bailar", "fiesta", "baloncesto"],
+      "energy": "media-alta a alta",
+      "description": "El reguetón suele funcionar para movimiento sostenido y ambientes sociales. La energía depende de cada pista y no debe atribuirse como un dato medido sin análisis de audio.",
+      "artists_examples": ["Karol G", "Bad Bunny", "Feid", "J Balvin"]
+    },
+    {
+      "id": "latin-trap",
+      "genre": "trap latino",
+      "subgenres": ["trap latino", "trap melódico"],
+      "moods": ["intenso", "seguro", "nocturno"],
+      "activities": ["entrenar", "conducir", "baloncesto"],
+      "energy": "media a alta",
+      "description": "El trap latino combina bases de hip-hop con ritmos urbanos. El catálogo y la letra varían por canción; no se deben deducir temas románticos solo por el género.",
+      "artists_examples": ["Eladio Carrión", "Myke Towers", "Mora", "Duki"]
+    },
+    {
+      "id": "hiphop-workout",
+      "genre": "hip-hop",
+      "subgenres": ["rap", "drill", "boom bap"],
+      "moods": ["enfocado", "intenso", "motivador"],
+      "activities": ["entrenar", "estudiar", "baloncesto"],
+      "energy": "variable",
+      "description": "El hip-hop cubre muchos tempos y estados. Para entrenar, prioriza pistas explícitamente solicitadas por energía y valida cada resultado con el catálogo musical.",
+      "artists_examples": ["Kendrick Lamar", "Trueno", "Canserbero", "Megan Thee Stallion"]
+    },
+    {
+      "id": "electronic-focus",
+      "genre": "música electrónica",
+      "subgenres": ["house", "techno", "drum and bass"],
+      "moods": ["eufórico", "concentrado", "relajado"],
+      "activities": ["correr", "estudiar", "fiesta"],
+      "energy": "variable; depende del subgénero y la pista",
+      "description": "House y techno pueden sostener actividad física; ambient y downtempo suelen ser más tranquilos. La energía es una guía cualitativa, no un atributo de Spotify.",
+      "artists_examples": ["Bicep", "Fred again..", "Peggy Gou", "Nia Archives"]
+    },
+    {
+      "id": "mood-guidance",
+      "genre": "relaciones entre preferencias y música",
+      "subgenres": [],
+      "moods": ["alegre", "triste", "tranquilo", "motivado", "nostálgico"],
+      "activities": ["descansar", "concentrarse", "entrenar", "socializar"],
+      "energy": "ajustar a la solicitud explícita; no asumir que un ánimo implica un género",
+      "description": "Las asociaciones de género, ánimo y actividad son preferencias orientativas, no reglas universales. Pregunta o prioriza lo que la persona dijo explícitamente.",
+      "artists_examples": []
+    }
+  ]
+}

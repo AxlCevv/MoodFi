@@ -1,0 +1,52 @@
+services:
+  - type: web
+    name: moodfi-api-axlcevv
+    runtime: python
+    region: ohio
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: LLM_PROVIDER
+        value: google
+      - key: GOOGLE_API_KEY
+        sync: false
+      - key: GOOGLE_CHAT_MODEL
+        value: gemini-3.5-flash-lite
+      - key: GOOGLE_EMBEDDING_MODEL
+        value: gemini-embedding-001
+      - key: DATABASE_URL
+        sync: false
+      - key: PGVECTOR_COLLECTION
+        value: moodify_knowledge
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_ANON_KEY
+        sync: false
+      - key: SPOTIPY_CLIENT_ID
+        sync: false
+      - key: SPOTIPY_CLIENT_SECRET
+        sync: false
+      - key: SPOTIPY_REDIRECT_URI
+        value: http://127.0.0.1:8888/callback
+      - key: CORS_ORIGINS
+        value: https://moodfi-web-axlcevv.onrender.com
+
+  - type: web
+    name: moodfi-web-axlcevv
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm ci && npm run build
+    staticPublishPath: out
+    envVars:
+      - key: NEXT_PUBLIC_SUPABASE_URL
+        sync: false
+      - key: NEXT_PUBLIC_SUPABASE_ANON_KEY
+        sync: false
+      - key: NEXT_PUBLIC_API_URL
+        fromService:
+          type: web
+          name: moodfi-api-axlcevv
+          envVarKey: RENDER_EXTERNAL_URL
