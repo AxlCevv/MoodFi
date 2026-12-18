@@ -5,6 +5,27 @@ import { useRouter } from "next/navigation";
 import { Disc3, Loader2, Lock, Mail, Sparkles } from "lucide-react";
 import { getSupabaseClient } from "@/lib/supabase";
 
+function getAuthErrorMessage(error: unknown): string {
+  const message = error instanceof Error ? error.message : "";
+  const normalized = message.toLowerCase();
+
+  if (
+    normalized.includes("email rate limit exceeded") ||
+    normalized.includes("over_email_send_rate_limit")
+  ) {
+    return "Supabase limitó temporalmente el envío de correos de confirmación. No vuelvas a intentarlo ahora; espera a que se restablezca o configura un servicio SMTP propio para habilitar registros por correo.";
+  }
+
+  if (
+    normalized.includes("email address not authorized") ||
+    normalized.includes("email_address_not_authorized")
+  ) {
+    return "El correo todavía no está autorizado por el servicio SMTP de prueba de Supabase. Configura un servicio SMTP propio para permitir registros públicos.";
+  }
+
+  return message || "No se pudo completar la autenticación.";
+}
+
 export default function LoginPage() {
   const router = useRouter();
   const [mode, setMode] = useState<"login" | "register">("login");
@@ -84,9 +105,7 @@ export default function LoginPage() {
         );
       }
     } catch (err) {
-      setError(
-        err instanceof Error ? err.message : "No se pudo completar la autenticación."
-      );
+      setError(getAuthErrorMessage(err));
     } finally {
       setIsLoading(false);
     }
@@ -220,3 +239,4 @@ export default function LoginPage() {
     </main>
   );
 }
+
